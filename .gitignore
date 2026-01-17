@@ -1,0 +1,7 @@
+.idea/.gitignore
+.idea/GoodLeNet_1.iml
+.idea/misc.xml
+.idea/modules.xml
+.idea/inspectionProfiles/profiles_settings.xml
+.idea/inspectionProfiles/Project_Default.xml
+__pycache__/model.cpython-39.pyc
