@@ -8,7 +8,7 @@ from PIL import Image
 
 def test_data_process():#处理训练集和验证集
     # 定义数据集路径
-    ROOT_TRARN = r'data\test'
+    ROOT_TRARN = r'data/test'
 
     # 归一化方法
     normalize = transforms.Normalize(mean=[0.162, 0.151, 0.138], std=[0.058, 0.052, 0.048])
@@ -58,15 +58,15 @@ if __name__ == "__main__":
     model = GoodLeNet(Inception)
 
     #模型序列化
-    model.load_state_dict(torch.load("modelpth/best_model_2.pth"))
+    model.load_state_dict(torch.load("best_model.pth"))
 
-    # test_loader = test_data_process()
-    # test_model_process(model, test_loader)
+    test_loader = test_data_process()
+    test_model_process(model, test_loader)
 
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    model = model.to(device)
+    # device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    # model = model.to(device)
     #
-    classes = ['猫', '狗']
+    # classes = ['猫', '狗']
     # with torch.no_grad():
     #     for b_x, b_y in test_loader:
     #         b_x = b_x.to(device)
@@ -80,20 +80,20 @@ if __name__ == "__main__":
     #         label = b_y.item()
     #
     #         print("预测值：",classes[result],"-----------","真实值：",classes[label])
-    image = Image.open('test.png')
+    # image = Image.open('test.png')
 
-    # 归一化方法
-    normalize = transforms.Normalize(mean=[0.162, 0.151, 0.138], std=[0.058, 0.052, 0.048])
-    # 定义数据集处理方法
-    test_transform = transforms.Compose([transforms.Resize((224, 224)), transforms.ToTensor(), normalize])
-    image = test_transform(image)
+    # # 归一化方法
+    # normalize = transforms.Normalize(mean=[0.162, 0.151, 0.138], std=[0.058, 0.052, 0.048])
+    # # 定义数据集处理方法
+    # test_transform = transforms.Compose([transforms.Resize((224, 224)), transforms.ToTensor(), normalize])
+    # image = test_transform(image)
 
-    #添加批次维度
-    image = image.unsqueeze(0)
+    # #添加批次维度
+    # image = image.unsqueeze(0)
 
-    with torch.no_grad():
-        model.eval()
-        image = image.to(device)
-        output = model(image)
-        pre_label = torch.argmax(output, dim=1)
-    print(pre_label)
+    # with torch.no_grad():
+    #     model.eval()
+    #     image = image.to(device)
+    #     output = model(image)
+    #     pre_label = torch.argmax(output, dim=1)
+    # print(pre_label)

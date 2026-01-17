@@ -15,7 +15,7 @@ from torch import nn
 
 def train_val_data_process():#处理训练集和验证集
     #定义数据集路径
-    ROOT_TRARN = r'data\train'
+    ROOT_TRARN = r'data/train'
 
     #归一化方法
     normalize = transforms.Normalize(mean=[0.162, 0.151, 0.138], std=[0.058, 0.052, 0.048])
@@ -40,7 +40,7 @@ def train_val_data_process():#处理训练集和验证集
 def train_model_process(model, train_loader, val_loadern, num_epochs):
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
-    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3) #优化器，梯度下降法更新参数
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=1e-4) #优化器，梯度下降法更新参数
 
     criterion = nn.CrossEntropyLoss() #分类中一般用交叉熵损失函数，回归中一般用均方误差
     #将模型放入训练设备中
@@ -189,5 +189,5 @@ if __name__ == "__main__":
     #将模型实例化
     GoodLeNet = GoodLeNet(Inception)
     train_lodar, val_lodar = train_val_data_process()
-    train_process = train_model_process(GoodLeNet,train_lodar,val_lodar,20)
+    train_process = train_model_process(GoodLeNet,train_lodar,val_lodar,50)
     matplot_acc_loss(train_process)
